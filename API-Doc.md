@@ -1,3 +1,5 @@
+The term "App" is used to represent `VOICEROID2` or `A.I.VOICE`.
+
 ## TtsControl
 
 ### Methods
@@ -5,23 +7,25 @@
 #### public string[] GetAvailableHostNames()
 Get all available service names - that is, your installed VOICEROID2 products.
 
-return: Ususally, it returns `VOICEROID2 (x64)` and/or `VOICEROID2`.
+return: Ususally, it returns `VOICEROID2 (x64)` `VOICEROID2`, sometimes with `A.I.VOICE`.
 
 #### public void Initialize(string serviceName)
 Call before any methods below to initialize.
 
-serviceName: can be either `VOICEROID2 (x64)` or `VOICEROID2`.
+serviceName: can be one of `VOICEROID2 (x64)` `VOICEROID2` `A.I.VOICE`.
 
-* Currently `VOICEROID2 (x64)` is hard-coded in patch, so you should only use `VOICEROID2 (x64)`.
+* Currently `VOICEROID2` is not tested.
 
 #### public void StartHost()
-Launch VOICEROID2 (x64 or x86, depend on `serviceName` you specified in `Initialize`).
+Launch App (x64 or x86, depend on `serviceName` you specified in `Initialize`).
+
+* `A.I.VOICE` can not be launched with this method. Just launch by yourself.
 
 #### public void TerminateHost()
-Terminate VOICEROID2 you launched with `StartHost`.
+Terminate App you launched with `StartHost`.
 
 #### public void Connect()
-Connect to VOICEROID2 instance (x64 or x86, depend on `serviceName` you specified in `Initialize`).
+Connect to App instance (x64 or x86, depend on `serviceName` you specified in `Initialize`).
 
 #### public void Disconnect()
 Disconnect. You can then `Connect` again.
@@ -73,7 +77,7 @@ Reload Word Dictionary.
 ### Properties
 
 #### public HostStatus Status {get;}
-Get current VOICEROID status.
+Get current App status.
 
 return: `HostStatus`, can be one of `NotRunning` `NotConnected` `Idle` `Busy`.
 * Many APIs are not callable when Status is `Busy` `NotRunning` `NotConnected`.
@@ -95,7 +99,7 @@ Get/Set text length (to be played).
 example: If you set `TextLength` to 1 and `TextPosition` to 2, when you call `Play`, it will play from the third character, and read just that character.
 
 #### public string Version {get;}
-Get VOICEROID version.
+Get App version.
 
 return: version string, like `2.1.1.0`
 
