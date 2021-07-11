@@ -5,7 +5,7 @@
 #### public string[] GetAvailableHostNames()
 获取所有已安装的VOICEROID2产品，后续用于`Initialize`。
 
-返回值: `VOICEROID2 (x64)``VOICEROID2`中的零到多个。
+返回值: `VOICEROID2 (x64)` `VOICEROID2`中的零到多个。
 
 #### public void Initialize(string serviceName)
 初始化，在调用下面的任何方法之前必须已调用过此方法。
