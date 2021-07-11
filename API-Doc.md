@@ -52,7 +52,11 @@ Write WAV file to the path.
 
 The Text will also be written to a txt file if you have set `output text` setting.
 
+Can not be called when Busy.
+
 path: where to save the WAV file. The output text will be in the same position but with `.txt` extension.
+
+see: (Property) Status
 
 #### public void ReloadVoicePresets()
 Reload Voice Presets. Useful if you want to set emotion parameters (manually) and call this later.
