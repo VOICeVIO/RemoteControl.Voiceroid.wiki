@@ -1,30 +1,34 @@
+下文中，“软件”指VOICEROID2或A.I.VOICE。
+
 ## TtsControl
 
 ### 方法
 
 #### public string[] GetAvailableHostNames()
-获取所有已安装的VOICEROID2产品，后续用于`Initialize`。
+获取所有已安装的软件产品，后续用于`Initialize`。
 
-返回值: `VOICEROID2 (x64)` `VOICEROID2`中的零到多个。
+返回值: `VOICEROID2 (x64)` `VOICEROID2` `A.I.VOICE`中的零到多个。
 
 #### public void Initialize(string serviceName)
 初始化，在调用下面的任何方法之前必须已调用过此方法。
 
-serviceName: `VOICEROID2 (x64)`或`VOICEROID2`。
+serviceName: `VOICEROID2 (x64)` `VOICEROID2` `A.I.VOICE`其中之一。
 
-* 目前本补丁只支持`VOICEROID2 (x64)`，所以你只应该使用`VOICEROID2 (x64)`。
+* 目前本补丁未在`VOICEROID2`（32位）上测试过。
 
 #### public void StartHost()
-启动VOICEROID2 (x64或x86版本，取决于你在`Initialize`时指定的`serviceName`)。
+启动软件 (x64或x86版本，取决于你在`Initialize`时指定的`serviceName`)。
+
+* 对于`A.I.VOICE`，此功能暂不能生效，请自行启动。
 
 #### public void TerminateHost()
-关闭你通过`StartHost`启动的VOICEROID2。
+关闭你通过`StartHost`启动的软件。
 
 #### public void Connect()
-连接到已启动的VOICEROID2实例 (x64或x86版本，取决于你在`Initialize`时指定的`serviceName`)。
+连接到已启动的软件实例 (x64或x86版本，取决于你在`Initialize`时指定的`serviceName`)。
 
 #### public void Disconnect()
-断开与VOICEROID2实例的连接，随后你可以再次`Connect`。
+断开与软件实例的连接，随后你可以再次`Connect`。
 
 #### public long GetPlayTime()
 估计当前文本框中的（已选中）文本的阅读时间。
@@ -46,7 +50,7 @@ serviceName: `VOICEROID2 (x64)`或`VOICEROID2`。
 #### public void WriteWaveToFile(string path)
 输出WAV音频文件。
 
-如果VOICEROID2已经设置了“输出台词文本”，则文本也会输出为同一目录下的txt文件。
+如果软件已经设置了“输出台词文本”，则文本也会输出为同一目录下的txt文件。
 
 当状态为Busy时无法使用此方法。
 
@@ -67,7 +71,7 @@ path: 保存路径，应当以.wav结尾。
 ### 属性
 
 #### public HostStatus Status {get;}
-获取当前VOICEROID2实例的状态。
+获取当前软件实例的状态。
 
 返回值: `HostStatus`，可能的取值为`NotRunning`（未在运行） `NotConnected`（已运行但未连接） `Idle`（空闲） `Busy`（忙碌）.
 * 当处于`Busy` `NotRunning` `NotConnected`状态时，许多API不可调用，否则抛出异常。
@@ -87,7 +91,7 @@ path: 保存路径，应当以.wav结尾。
 如果设置此值为N，意味着下次`Play`只会阅读当前光标位置后的N个字符。若未`set`设置此值，则`get`的返回值是光标位置到结尾的文本长度。
 
 #### public string Version {get;}
-获取VOICEROID2版本，如`2.1.1.0`。
+获取软件版本，如`2.1.1.0`。
 
 #### public string[] VoiceNames {get;}
 获取所有的声源名称，如`結月ゆかり`。
