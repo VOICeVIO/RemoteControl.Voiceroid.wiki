@@ -73,7 +73,7 @@ path: 保存路径，应当以.wav结尾。
 #### public HostStatus Status {get;}
 获取当前软件实例的状态。
 
-返回值: `HostStatus`，可能的取值为`NotRunning`（未在运行） `NotConnected`（已运行但未连接） `Idle`（空闲） `Busy`（忙碌）.
+返回值: `HostStatus`，可能的取值为`NotRunning`（未在运行） `NotConnected`（已运行但未连接） `Idle`（空闲） `Busy`（忙碌）。
 * 当处于`Busy` `NotRunning` `NotConnected`状态时，许多API不可调用，否则抛出异常。
 
 #### public bool IsInitialized {get;}
