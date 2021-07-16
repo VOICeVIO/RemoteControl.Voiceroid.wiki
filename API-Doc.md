@@ -128,7 +128,7 @@ Do not try to set the properties by something like `ttsControl.MasterControl.Vol
 ``` C#
 var control = ttsControl.MasterControl;
 control.Volume = 1.1;
-tts.Control = control;
+tts.MasterControl = control;
 ```
 
 return: a `MasterControl` object
