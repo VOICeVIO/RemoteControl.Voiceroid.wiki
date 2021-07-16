@@ -110,7 +110,7 @@ path: 保存路径，应当以.wav结尾。
 ``` C#
 var control = ttsControl.MasterControl;
 control.Volume = 1.1;
-tts.Control = control;
+tts.MasterControl = control;
 ```
 
 ## MasterControl
